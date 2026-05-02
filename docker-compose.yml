@@ -1,0 +1,16 @@
+services:
+  postgres_py:
+    image: postgres:16-alpine
+    container_name: appro_postgres_py
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: appro_db_py
+    ports:
+      - "5441:5432"
+    volumes:
+      - postgres_py_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_py_data:
